@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athenaeum — University Student Library Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7746caf50147cea0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#1E3A8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#00164E',
+        'light-secondary': '#555D7E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#1E293B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#BDC5EB',
+        'dark-on-secondary': '#262F4D',
+        'dark-secondary-container': '#3D4565',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#020617',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-4 flex flex-wrap items-center justify-between gap-4">
+
+        <!-- Library Logo -->
+        <a href="#catalog" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_library</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Athenaeum</span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">University Library Portal</span>
+          </div>
+        </a>
+
+        <!-- Search Bar -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="catalog-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center flex-1 max-w-lg min-w-[260px] bg-light-surface-container-low border border-light-outline-variant rounded focus-within:bg-light-surface-container-lowest focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-light-on-surface-variant pl-3.5 text-title-lg" aria-hidden="true">search</span>
+          <input id="catalog-search-input" type="search" aria-label="Search books by title, author, or ISBN" placeholder="Search books by title, author, or ISBN..." class="w-full bg-transparent border-0 py-2.5 pl-2.5 pr-10 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="absolute right-2 inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Right Status & Drawer Toggle -->
+        <div class="flex items-center gap-3">
+          <!-- User Status Badge with Visual Limit Indicator -->
+          <div id="loan-status-badge" role="status" aria-live="polite" class="flex items-center gap-3 px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex flex-col gap-1">
+              <span id="loan-status-text" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">Active Loans: 1 / 2 books</span>
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span id="limit-bar-1" class="h-1.5 w-10 rounded-full bg-light-primary transition-colors duration-state-change"></span>
+                <span id="limit-bar-2" class="h-1.5 w-10 rounded-full bg-light-surface-container-high transition-colors duration-state-change"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- My Rentals Drawer Toggle -->
+          <!-- COMPONENT: button-with-icon -->
+          <button id="toggle-rentals-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="true" aria-controls="my-rentals-drawer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">My Rentals</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="rentals-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">1</span>
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-8 flex items-start gap-8">
+
+      <!-- Left: Filterable Book Catalog -->
+      <main id="catalog" class="flex-1 min-w-0 flex flex-col gap-6">
+
+        <!-- Catalog Title & Filter Bar -->
+        <section aria-labelledby="catalog-heading" class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <h1 id="catalog-heading" class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Academic Book Catalog</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Browse course reserves and core reference texts available for 14-day student loan.</p>
+            </div>
+            <span id="catalog-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Showing 8 of 8 titles</span>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <!-- Subject Filter Chips -->
+            <div id="subject-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by subject">
+              <button type="button" data-subject="all" class="filter-subject-btn px-3 py-1.5 rounded-full font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">All Subjects</span>
+              </button>
+              <button type="button" data-subject="Computer Science" class="filter-subject-btn px-3 py-1.5 rounded-full font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Computer Science</span>
+              </button>
+              <button type="button" data-subject="Mathematics" class="filter-subject-btn px-3 py-1.5 rounded-full font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Mathematics</span>
+              </button>
+              <button type="button" data-subject="Sciences" class="filter-subject-btn px-3 py-1.5 rounded-full font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Sciences</span>
+              </button>
+              <button type="button" data-subject="Humanities &amp; Economics" class="filter-subject-btn px-3 py-1.5 rounded-full font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Humanities &amp; Economics</span>
+              </button>
+            </div>
+
+            <!-- Availability Select -->
+            <div class="flex items-center gap-2">
+              <label for="availability-filter" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Availability:</label>
+              <select id="availability-filter" class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-1.5 pl-3 pr-8 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="all">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Low Stock">Low Stock</option>
+                <option value="Checked Out">Checked Out</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Book Catalog Grid -->
+        <section aria-label="Book results">
+          <div id="book-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+            <!-- Cards rendered by script for live filtering & rental limit state -->
+          </div>
+          <div id="empty-catalog-state" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-10 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">search_off</span>
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">No matching books found</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">Try clearing your search query or switching to All Subjects.</p>
+            <button id="reset-filters-btn" type="button" class="mt-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reset Filters</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Right: Collapsible My Rentals Drawer -->
+      <!-- COMPONENT: drawer-right -->
+      <aside id="my-rentals-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-right-01-title" class="w-80 xl:w-96 shrink-0 sticky top-24 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm flex flex-col overflow-hidden">
+        <header class="flex items-center justify-between px-5 py-4 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">bookmark_added</span>
+            <h2 id="drawer-right-01-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">My Rentals</h2>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button id="close-rentals-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse My Rentals drawer" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="p-5 flex flex-col gap-5">
+          <!-- 2-book maximum per student rule note -->
+          <div class="flex items-start gap-3 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">2-book maximum per student</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Active loans and pending requests count toward your limit. Return a book to request another.</p>
+            </div>
+          </div>
+
+          <!-- Active Rentals List -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Current Books</span>
+              <span id="drawer-limit-summary" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">1 of 2 used</span>
+            </div>
+            <div id="active-rentals-list" class="flex flex-col gap-3">
+              <!-- Active rental cards rendered by script -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script data-stitch-original-script="fe82fc2ec4619078===../../images/cover_algorithms.jpg|||5134afd48bb57e01===../../images/cover_linear_algebra.jpg|||2262e9e958fa8674===../../images/cover_scientific_revolutions.jpg|||3e3af2550ac884c4===../../images/cover_molecular_biology.jpg|||f8ab91f5d0170680===../../images/cover_economics.jpg|||c5cc95c5fac60eb0===../../images/cover_psychology.jpg|||5134afd48bb57e01===../../images/cover_linear_algebra.jpg">
+    (function () {
+      const MAX_LOANS = 2;
+
+      const books = [
+        {
+          id: "bk-alg",
+          title: "Introduction to Algorithms",
+          author: "Thomas H. Cormen",
+          isbn: "978-0262046305",
+          subject: "Computer Science",
+          status: "Available",
+          copies: "4 copies",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrAjzow0ZB-IZPs2uU6hSQgSS9eULaFx23fPIDvCHMHXFipKD2RAcBFZdSBpxWm5mdw8H9eQExug0kxPlJNw-hDbkkQjvXp65YYlWabzWZeAh0v5OL79dT-PETarxPODExnu_carp0LXbS9deDNmgxlfEnPMZV-FMInkmkz7gFiJelSJb6xdiJPg8dUR4fvOx4hEtS_LT1Un2_m7KovvWXNZDXqY1Gi-52PMQauV0PALbR2MOOLwS2VWl7XO"
+        },
+        {
+          id: "bk-lin",
+          title: "Linear Algebra Done Right",
+          author: "Sheldon Axler",
+          isbn: "978-3031410253",
+          subject: "Mathematics",
+          status: "Available",
+          copies: "3 copies",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrBqfap31Lrj7c-iJvgmSnoCyd1JhTcCJqNYq6l_sHv2mWOq3_KWU06v0xgk4qjyhhHPEhUGM7pZ4pmseib6TJy9f6_V03CpyRMPyxuTd030AjrrF8_1o2JYJ8VeBMsgMIaj5nu64ngIFi9j9ATs5n_1HdBkpdj4_ziueINUDdIETxqTnaqncqSXBeRiMoXEZGkX_-iFEw8KfW3r-LJQ48pgL1Uqs1_iY5FtgkgEDtakaQwqXc-OzkOUkeJwOFH0xA"
+        },
+        {
+          id: "bk-sci",
+          title: "The Structure of Scientific Revolutions",
+          author: "Thomas S. Kuhn",
+          isbn: "978-0226458120",
+          subject: "Humanities & Economics",
+          status: "Low Stock",
+          copies: "1 left",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrAEIKnXOC5Brd1iZbAhvw_CVgQLZ-aXO9oFNnMVDwLAwLJ2usyT8HWr54KPnssVUAb0DEUHvwphL64aDOlxrRJcJRhlDc_8m8sTISnfycPKCZQ0jJOBL9FyNIBvZsLFHTE8rY5csxaOBijZWP46Os7S0wNBZH2-j65DX7CVvMp_6Y3WC1jd19P6VlcAsNyVhV0_pCQBesKoTN9iTToK2sY7f9yB7ZPTUqlq-jyvg1eHQAaq8YOy_qH2Y8fvC-dPOkWMwtYhmQi-"
+        },
+        {
+          id: "bk-bio",
+          title: "Molecular Biology of the Cell",
+          author: "Bruce Alberts",
+          isbn: "978-0393884821",
+          subject: "Sciences",
+          status: "Available",
+          copies: "5 copies",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrCCVDjxtVpzac6bUz43E_HRkA07t5NRWDXTWGiovY_hvz98gg4wO7CJZvl0gD_b7xxqjnBEkxE8zoyQ-58e9bX0q2K6MSYRK_OnwTKOqxu02ojfmXj7uU8KGvU-cqDPvVMIJGv84TdeSaVYqujlc9NMTBG1iPLyTJT0kqcSmjfH2Ds_G6C-H4DQuZ3ISH6YYRqwxYzpHje0h9HjxfVRxtDVHHZFGuo25bzXfdHZSv3FlWiw2Hq12OOGVWsWE42GRXetAQ"
+        },
+        {
+          id: "bk-eco",
+          title: "Principles of Economics",
+          author: "N. Gregory Mankiw",
+          isbn: "978-0357722718",
+          subject: "Humanities & Economics",
+          status: "Checked Out",
+          copies: "Due Dec 14",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrDMW4zznSiBH8ASxbeURxVcPkxtZF6Uo3VmCISkDmwSTWYcp7NTpySdzc_phYRo8FoeMILLdLOGf1z7zTJrRIwwA_Z_0MK29vmONuh8loD8sWrPuZet46ndB_h7rwdO-3CvFwghgt8xP31ZUW70drR-Xls3HXi44pu_6MfiWqYNQCh0MRpSqiey-Z6C7eRikRoi31UNV5_FP7-U-nHqueo8QnV6BKHBkRNptkFrmiezW5mKvQlzZK4FCec"
+        },
+        {
+          id: "bk-psy",
+          title: "Thinking, Fast and Slow",
+          author: "Daniel Kahneman",
+          isbn: "978-0374533557",
+          subject: "Humanities & Economics",
+          status: "Low Stock",
+          copies: "1 left",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrB7lhdPVhDHs7WrHjFHy7_LwgskHKBYcoqjb_TMCzJIkT-cvTQMScfyrQ8YLuR6h3RIhVZlYpXQmcgcNPmbWOxAiG2CtGFWMNwjL_mEfP6KLPkN-2gxgugcr4QCVRIka1PEivcBmo6JlVFMxXrWjH6jR-GpvX2DkuCuCnaHH6HaXlKmQSJKEuBkqeQ5cGlaRVccQFnzrGR3jwTZabISl3sVNVHvx5fwXyhJbG813QvscoQxoPY8EQ5jRRqf"
+        }
+      ];
+
+      let activeRentals = [
+        {
+          id: "bk-lin",
+          title: "Linear Algebra Done Right",
+          author: "Sheldon Axler",
+          dueDate: "Dec 21, 2026",
+          state: "Active Loan",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrBqfap31Lrj7c-iJvgmSnoCyd1JhTcCJqNYq6l_sHv2mWOq3_KWU06v0xgk4qjyhhHPEhUGM7pZ4pmseib6TJy9f6_V03CpyRMPyxuTd030AjrrF8_1o2JYJ8VeBMsgMIaj5nu64ngIFi9j9ATs5n_1HdBkpdj4_ziueINUDdIETxqTnaqncqSXBeRiMoXEZGkX_-iFEw8KfW3r-LJQ48pgL1Uqs1_iY5FtgkgEDtakaQwqXc-OzkOUkeJwOFH0xA"
+        }
+      ];
+
+      let selectedSubject = "all";
+      let selectedStatus = "all";
+      let searchQuery = "";
+      let drawerOpen = true;
+
+      const gridEl = document.getElementById("book-grid");
+      const emptyEl = document.getElementById("empty-catalog-state");
+      const countEl = document.getElementById("catalog-count");
+      const searchInput = document.getElementById("catalog-search-input");
+      const searchForm = document.getElementById("catalog-search-form");
+      const availabilitySelect = document.getElementById("availability-filter");
+      const subjectBtns = document.querySelectorAll(".filter-subject-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const drawerEl = document.getElementById("my-rentals-drawer");
+      const toggleDrawerBtn = document.getElementById("toggle-rentals-btn");
+      const closeDrawerBtn = document.getElementById("close-rentals-btn");
+      const rentalsListEl = document.getElementById("active-rentals-list");
+      const loanStatusTextEl = document.getElementById("loan-status-text");
+      const limitBar1 = document.getElementById("limit-bar-1");
+      const limitBar2 = document.getElementById("limit-bar-2");
+      const rentalsBadge = document.getElementById("rentals-count-badge");
+      const drawerLimitSummary = document.getElementById("drawer-limit-summary");
+
+      function getBadgeMarkup(status) {
+        if (status === "Available") {
+          return (
+            '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>' +
+            '<span class="font-label text-label-md" data-design-text-token="label-md">Available</span>' +
+            "</span>"
+          );
+        }
+        if (status === "Low Stock") {
+          return (
+            '<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>' +
+            '<span class="font-label text-label-md" data-design-text-token="label-md">Low Stock</span>' +
+            "</span>"
+          );
+        }
+        return (
+          '<span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container shrink-0">' +
+          '<span class="w-1.5 h-1.5 rounded-full bg-light-error" aria-hidden="true"></span>' +
+          '<span class="font-label text-label-md" data-design-text-token="label-md">Checked Out</span>' +
+          "</span>"
+        );
+      }
+
+      function updateStatusIndicators() {
+        const count = activeRentals.length;
+        loanStatusTextEl.textContent = "Active Loans: " + count + " / " + MAX_LOANS + " books";
+        rentalsBadge.querySelector("span").textContent = String(count);
+        drawerLimitSummary.textContent = count + " of " + MAX_LOANS + " used";
+
+        limitBar1.className = "h-1.5 w-10 rounded-full transition-colors duration-state-change " + (count >= 1 ? "bg-light-primary" : "bg-light-surface-container-high");
+        limitBar2.className = "h-1.5 w-10 rounded-full transition-colors duration-state-change " + (count >= 2 ? "bg-light-primary" : "bg-light-surface-container-high");
+      }
+
+      function renderRentals() {
+        if (activeRentals.length === 0) {
+          rentalsListEl.innerHTML =
+            '<div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low text-center">' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">No active rentals. Select a book from the catalog to borrow.</p>' +
+            "</div>";
+          return;
+        }
+
+        rentalsListEl.innerHTML = activeRentals
+          .map(function (item) {
+            return (
+              '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex items-start gap-3">' +
+              '<img src="' + item.cover + '" alt="' + item.title + ' cover" class="w-14 aspect-[3/4] object-cover rounded-sm border border-light-outline-variant shrink-0">' +
+              '<div class="flex-1 min-w-0 flex flex-col gap-1">' +
+              '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">' + item.state + "</span>" +
+              '<button type="button" data-return-id="' + item.id + '" class="return-book-btn font-label text-label-md text-light-on-surface-variant hover:text-light-error underline transition-colors duration-state-change"><span data-design-text-token="label-md">Return</span></button>' +
+              "</div>" +
+              '<h3 class="font-title text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">' + item.title + "</h3>" +
+              '<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + item.author + "</p>" +
+              '<div class="flex items-center gap-1.5 pt-1 text-light-on-surface-variant">' +
+              '<span class="material-symbols-outlined text-body-md" aria-hidden="true">event</span>' +
+              '<span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Due ' + item.dueDate + "</span>" +
+              "</div>" +
+              "</div>" +
+              "</article>"
+            );
+          })
+          .join("");
+
+        document.querySelectorAll(".return-book-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-return-id");
+            activeRentals = activeRentals.filter(function (r) {
+              return r.id !== id;
+            });
+            updateStatusIndicators();
+            renderRentals();
+            renderCatalog();
+          });
+        });
+      }
+
+      function renderCatalog() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = books.filter(function (book) {
+          const matchesSubject = selectedSubject === "all" || book.subject === selectedSubject;
+          const matchesStatus = selectedStatus === "all" || book.status === selectedStatus;
+          const matchesSearch =
+            q === "" ||
+            book.title.toLowerCase().includes(q) ||
+            book.author.toLowerCase().includes(q) ||
+            book.isbn.toLowerCase().includes(q);
+          return matchesSubject && matchesStatus && matchesSearch;
+        });
+
+        countEl.textContent = "Showing " + filtered.length + " of " + books.length + " titles";
+
+        if (filtered.length === 0) {
+          gridEl.classList.add("hidden");
+          emptyEl.classList.remove("hidden");
+          return;
+        }
+
+        gridEl.classList.remove("hidden");
+        emptyEl.classList.add("hidden");
+
+        const atLimit = activeRentals.length >= MAX_LOANS;
+
+        gridEl.innerHTML = filtered
+          .map(function (book) {
+            const alreadyRented = activeRentals.some(function (r) {
+              return r.id === book.id;
+            });
+            const isCheckedOut = book.status === "Checked Out";
+            const isDisabled = atLimit || isCheckedOut || alreadyRented;
+
+            let tooltipText = "";
+            let buttonLabel = "Request Rent";
+            if (alreadyRented) {
+              tooltipText = "This book is already in your active rentals.";
+              buttonLabel = "Currently Borrowed";
+            } else if (atLimit) {
+              tooltipText = "2-book maximum reached. Return a book in My Rentals to request another.";
+            } else if (isCheckedOut) {
+              tooltipText = "All copies are currently checked out.";
+            }
+
+            const buttonMarkup = isDisabled
+              ? '<div class="relative group w-full">' +
+                '<button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled aria-describedby="tip-' + book.id + '" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg cursor-not-allowed">' +
+                '<span data-design-text-token="label-lg">' + buttonLabel + "</span>" +
+                "</button>" +
+                '<div id="tip-' + book.id + '" role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-state-change absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-60 px-3 py-2 rounded bg-light-inverse-surface text-light-inverse-on-surface font-body text-body-sm shadow-md z-20 text-center">' +
+                tooltipText +
+                "</div>" +
+                "</div>"
+              : '<button data-rent-id="' + book.id + '" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="rent-book-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">' +
+                '<span data-design-text-token="label-lg">Request Rent</span>' +
+                "</button>";
+
+            return (
+              '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-4 hover:border-light-primary transition-colors duration-state-change">' +
+              '<div class="flex flex-col gap-3">' +
+              '<div class="aspect-[3/4] w-full rounded bg-light-surface-container-low overflow-hidden border border-light-outline-variant">' +
+              '<img src="' + book.cover + '" alt="' + book.title + ' cover" class="w-full h-full object-cover">' +
+              "</div>" +
+              '<div class="flex items-center justify-between gap-2">' +
+              getBadgeMarkup(book.status) +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + book.copies + "</span>" +
+              "</div>" +
+              '<header class="flex flex-col gap-1">' +
+              '<h2 class="font-title text-label-lg text-light-on-surface leading-snug text-balance" data-design-text-token="label-lg">' + book.title + "</h2>" +
+              '<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + book.author + "</p>" +
+              '<p class="font-mono text-mono-sm text-light-on-surface-variant pt-0.5 tabular-nums" data-design-text-token="mono-sm">ISBN ' + book.isbn + "</p>" +
+              "</header>" +
+              "</div>" +
+              '<footer class="pt-3 border-t border-light-outline-variant">' +
+              buttonMarkup +
+              "</footer>" +
+              "</article>"
+            );
+          })
+          .join("");
+
+        document.querySelectorAll(".rent-book-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (activeRentals.length >= MAX_LOANS) return;
+            const id = btn.getAttribute("data-rent-id");
+            const book = books.find(function (b) {
+              return b.id === id;
+            });
+            if (!book) return;
+            activeRentals.push({
+              id: book.id,
+              title: book.title,
+              author: book.author,
+              dueDate: "Dec 21, 2026",
+              state: "Pending Pickup",
+              cover: book.cover
+            });
+            if (!drawerOpen) {
+              setDrawerState(true);
+            }
+            updateStatusIndicators();
+            renderRentals();
+            renderCatalog();
+          });
+        });
+      }
+
+      function setDrawerState(open) {
+        drawerOpen = open;
+        toggleDrawerBtn.setAttribute("aria-expanded", String(open));
+        if (open) {
+          drawerEl.classList.remove("hidden");
+          gridEl.classList.remove("xl:grid-cols-4");
+          gridEl.classList.add("xl:grid-cols-3");
+        } else {
+          drawerEl.classList.add("hidden");
+          gridEl.classList.remove("xl:grid-cols-3");
+          gridEl.classList.add("xl:grid-cols-4");
+        }
+      }
+
+      searchInput.addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        searchQuery = searchInput.value;
+        renderCatalog();
+      });
+
+      availabilitySelect.addEventListener("change", function (e) {
+        selectedStatus = e.target.value;
+        renderCatalog();
+      });
+
+      subjectBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectedSubject = btn.getAttribute("data-subject");
+          subjectBtns.forEach(function (b) {
+            const active = b.getAttribute("data-subject") === selectedSubject;
+            b.className =
+              "filter-subject-btn px-3 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change " +
+              (active
+                ? "bg-light-primary text-light-on-primary"
+                : "bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low");
+          });
+          renderCatalog();
+        });
+      });
+
+      resetBtn.addEventListener("click", function () {
+        searchQuery = "";
+        searchInput.value = "";
+        selectedSubject = "all";
+        selectedStatus = "all";
+        availabilitySelect.value = "all";
+        subjectBtns.forEach(function (b) {
+          const active = b.getAttribute("data-subject") === "all";
+          b.className =
+            "filter-subject-btn px-3 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change " +
+            (active
+              ? "bg-light-primary text-light-on-primary"
+              : "bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low");
+        });
+        renderCatalog();
+      });
+
+      toggleDrawerBtn.addEventListener("click", function () {
+        setDrawerState(!drawerOpen);
+      });
+
+      closeDrawerBtn.addEventListener("click", function () {
+        setDrawerState(false);
+      });
+
+      updateStatusIndicators();
+      renderRentals();
+      renderCatalog();
+    })();
+  </script>
+
+
+</body></html>

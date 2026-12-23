@@ -1,0 +1,797 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athenaeum CMS — Admin Operations Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7746caf50147cea0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#1E3A8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#00164E',
+        'light-secondary': '#555D7E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#1E293B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#BDC5EB',
+        'dark-on-secondary': '#262F4D',
+        'dark-secondary-container': '#3D4565',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#020617',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between sticky top-0 min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- Brand & Role Badge -->
+        <div class="flex flex-col gap-3 pb-4 border-b border-light-outline-variant">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_library</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Athenaeum CMS</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Admin Console</span>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-light-primary text-light-on-primary w-fit">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">admin_panel_settings</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Role: Admin</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin sections" class="flex flex-col gap-1.5">
+          <a href="#overview-bar" class="admin-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="#manual-rent-section" class="admin-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-lg">Rentals &amp; Returns</span>
+          </a>
+          <a href="#books-management-section" class="admin-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg">Books Catalog</span>
+          </a>
+          <a href="#student-history-section" class="admin-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Student History</span>
+          </a>
+          <a href="#book-history-section" class="admin-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history_edu</span>
+            <span data-design-text-token="label-lg">Book History</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-5 border-t border-light-outline-variant">
+        <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">System Rules</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2-book student cap enforced across portal and manual overrides.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Action Bar -->
+      <header id="overview-bar" class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Library Administration</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Manage catalog inventory, issue manual rentals, and audit circulation logs.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="top-add-book-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">+ Add Book</span>
+          </button>
+          <button id="top-manual-rent-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">+ Manual Rent / Return</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="p-8 flex flex-col gap-8 max-w-[1200px]">
+
+        <!-- Quick Manual Rent & Return Panel -->
+        <section id="manual-rent-section" aria-labelledby="manual-rent-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">swap_horiz</span>
+              <div>
+                <h2 id="manual-rent-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Manual Rent &amp; Return</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Issue an immediate desk loan or mark an active copy returned.</p>
+              </div>
+            </div>
+            <div id="student-loan-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span id="student-loan-pill-text" data-design-text-token="label-md">Active Loans: 1 / 2</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <!-- Student Selector -->
+            <div class="md:col-span-4 flex flex-col gap-1.5">
+              <label for="manual-student-select" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Select Student</label>
+              <select id="manual-student-select" class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2.5 px-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="stu-1">Maya Lin (STU-2026-4109) — 1/2 active</option>
+                <option value="stu-2">Jordan Alvarez (STU-2026-3842) — 2/2 active</option>
+                <option value="stu-3">Priya Nair (STU-2026-5014) — 1/2 active</option>
+                <option value="stu-4">Devon Patel (STU-2026-3318) — 1/2 active</option>
+              </select>
+            </div>
+
+            <!-- Book Copy Selector -->
+            <div class="md:col-span-4 flex flex-col gap-1.5">
+              <label for="manual-book-select" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Select Book Copy</label>
+              <select id="manual-book-select" class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2.5 px-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="bk-alg">Introduction to Algorithms (Copy #ALG-02)</option>
+                <option value="bk-lin">Linear Algebra Done Right (Copy #LIN-01)</option>
+                <option value="bk-bio">Molecular Biology of the Cell (Copy #BIO-04)</option>
+                <option value="bk-eco">Principles of Economics (Copy #ECO-01)</option>
+              </select>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="md:col-span-4 flex items-center gap-2.5">
+              <button id="issue-manual-rent-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-md">Issue Manual Rent</span>
+              </button>
+              <button id="mark-returned-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded bg-success-container text-on-success-container hover:bg-success hover:text-on-success font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-md">Mark Returned</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="manual-action-feedback" class="hidden px-4 py-2.5 rounded bg-success-container text-on-success-container font-body text-body-sm" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Books Management Table -->
+        <section id="books-management-section" aria-labelledby="books-mgmt-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <h2 id="books-mgmt-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Books Management</h2>
+            <span id="books-total-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 titles in catalog</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Book</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Author</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">ISBN</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Copies (Avail / Total)</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Status</th>
+                  <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Action</th>
+                </tr>
+              </thead>
+              <tbody id="books-mgmt-body" class="divide-y divide-light-outline-variant">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Student Rental History Table -->
+        <section id="student-history-section" aria-labelledby="student-hist-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <h2 id="student-hist-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Student Rental History</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Recent student activity</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Student</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Book Title</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Borrowed</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Returned / Due</th>
+                  <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-student-history-body" class="divide-y divide-light-outline-variant">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Per-Book Rental History Table -->
+        <section id="book-history-section" aria-labelledby="book-hist-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <h2 id="book-hist-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Book Rental History</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Per-title circulation log</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Book Title &amp; ISBN</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Borrower</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Borrowed</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Returned / Due</th>
+                  <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-book-history-body" class="divide-y divide-light-outline-variant">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Slide-over Edit / Add Book Drawer -->
+    <aside id="edit-book-drawer" aria-labelledby="edit-drawer-title" class="hidden fixed inset-y-0 right-0 z-40 w-96 bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl flex flex-col justify-between">
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <header class="flex items-center justify-between px-6 py-4 border-b border-light-outline-variant">
+          <h2 id="edit-drawer-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Edit Book</h2>
+          <button id="close-edit-drawer-btn" type="button" aria-label="Close Edit Book drawer" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form id="edit-book-form" class="p-6 flex flex-col gap-4">
+          <input type="hidden" id="edit-book-id">
+
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-book-title" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Book Title</label>
+            <input id="edit-book-title" type="text" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2 px-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-book-author" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Author</label>
+            <input id="edit-book-author" type="text" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2 px-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-book-isbn" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">ISBN</label>
+            <input id="edit-book-isbn" type="text" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2 px-3 font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="edit-book-available" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Available</label>
+              <input id="edit-book-available" type="number" min="0" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2 px-3 font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="edit-book-total" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Total Copies</label>
+              <input id="edit-book-total" type="number" min="1" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2 px-3 font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-book-status" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Availability Status</label>
+            <select id="edit-book-status" class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2 px-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Available">Available</option>
+              <option value="Low Stock">Low Stock</option>
+              <option value="Checked Out">Checked Out</option>
+            </select>
+          </div>
+        </form>
+      </div>
+
+      <footer class="px-6 py-4 border-t border-light-outline-variant flex items-center justify-end gap-3">
+        <button id="cancel-edit-drawer-btn" type="button" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <button id="save-edit-drawer-btn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-on-primary-container">
+          <span data-design-text-token="label-md">Save Changes</span>
+        </button>
+      </footer>
+    </aside>
+
+  </div>
+
+  <script data-stitch-original-script="fe82fc2ec4619078===../../images/cover_algorithms.jpg|||5134afd48bb57e01===../../images/cover_linear_algebra.jpg|||2262e9e958fa8674===../../images/cover_scientific_revolutions.jpg|||3e3af2550ac884c4===../../images/cover_molecular_biology.jpg|||f8ab91f5d0170680===../../images/cover_economics.jpg|||c5cc95c5fac60eb0===../../images/cover_psychology.jpg|||efd066f6f5b407fa===../../images/cover_operating_systems.jpg">
+    (function () {
+      const students = {
+        "stu-1": { name: "Maya Lin", id: "STU-2026-4109", activeLoans: 1 },
+        "stu-2": { name: "Jordan Alvarez", id: "STU-2026-3842", activeLoans: 2 },
+        "stu-3": { name: "Priya Nair", id: "STU-2026-5014", activeLoans: 1 },
+        "stu-4": { name: "Devon Patel", id: "STU-2026-3318", activeLoans: 1 }
+      };
+
+      let catalogBooks = [
+        {
+          id: "bk-alg",
+          title: "Introduction to Algorithms",
+          author: "Thomas H. Cormen",
+          isbn: "978-0262046305",
+          available: 4,
+          total: 5,
+          status: "Available",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrAjzow0ZB-IZPs2uU6hSQgSS9eULaFx23fPIDvCHMHXFipKD2RAcBFZdSBpxWm5mdw8H9eQExug0kxPlJNw-hDbkkQjvXp65YYlWabzWZeAh0v5OL79dT-PETarxPODExnu_carp0LXbS9deDNmgxlfEnPMZV-FMInkmkz7gFiJelSJb6xdiJPg8dUR4fvOx4hEtS_LT1Un2_m7KovvWXNZDXqY1Gi-52PMQauV0PALbR2MOOLwS2VWl7XO"
+        },
+        {
+          id: "bk-lin",
+          title: "Linear Algebra Done Right",
+          author: "Sheldon Axler",
+          isbn: "978-3031410253",
+          available: 3,
+          total: 4,
+          status: "Available",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrBqfap31Lrj7c-iJvgmSnoCyd1JhTcCJqNYq6l_sHv2mWOq3_KWU06v0xgk4qjyhhHPEhUGM7pZ4pmseib6TJy9f6_V03CpyRMPyxuTd030AjrrF8_1o2JYJ8VeBMsgMIaj5nu64ngIFi9j9ATs5n_1HdBkpdj4_ziueINUDdIETxqTnaqncqSXBeRiMoXEZGkX_-iFEw8KfW3r-LJQ48pgL1Uqs1_iY5FtgkgEDtakaQwqXc-OzkOUkeJwOFH0xA"
+        },
+        {
+          id: "bk-sci",
+          title: "The Structure of Scientific Revolutions",
+          author: "Thomas S. Kuhn",
+          isbn: "978-0226458120",
+          available: 1,
+          total: 3,
+          status: "Low Stock",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrAEIKnXOC5Brd1iZbAhvw_CVgQLZ-aXO9oFNnMVDwLAwLJ2usyT8HWr54KPnssVUAb0DEUHvwphL64aDOlxrRJcJRhlDc_8m8sTISnfycPKCZQ0jJOBL9FyNIBvZsLFHTE8rY5csxaOBijZWP46Os7S0wNBZH2-j65DX7CVvMp_6Y3WC1jd19P6VlcAsNyVhV0_pCQBesKoTN9iTToK2sY7f9yB7ZPTUqlq-jyvg1eHQAaq8YOy_qH2Y8fvC-dPOkWMwtYhmQi-"
+        },
+        {
+          id: "bk-bio",
+          title: "Molecular Biology of the Cell",
+          author: "Bruce Alberts",
+          isbn: "978-0393884821",
+          available: 5,
+          total: 5,
+          status: "Available",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrCCVDjxtVpzac6bUz43E_HRkA07t5NRWDXTWGiovY_hvz98gg4wO7CJZvl0gD_b7xxqjnBEkxE8zoyQ-58e9bX0q2K6MSYRK_OnwTKOqxu02ojfmXj7uU8KGvU-cqDPvVMIJGv84TdeSaVYqujlc9NMTBG1iPLyTJT0kqcSmjfH2Ds_G6C-H4DQuZ3ISH6YYRqwxYzpHje0h9HjxfVRxtDVHHZFGuo25bzXfdHZSv3FlWiw2Hq12OOGVWsWE42GRXetAQ"
+        },
+        {
+          id: "bk-eco",
+          title: "Principles of Economics",
+          author: "N. Gregory Mankiw",
+          isbn: "978-0357722718",
+          available: 0,
+          total: 4,
+          status: "Checked Out",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrDMW4zznSiBH8ASxbeURxVcPkxtZF6Uo3VmCISkDmwSTWYcp7NTpySdzc_phYRo8FoeMILLdLOGf1z7zTJrRIwwA_Z_0MK29vmONuh8loD8sWrPuZet46ndB_h7rwdO-3CvFwghgt8xP31ZUW70drR-Xls3HXi44pu_6MfiWqYNQCh0MRpSqiey-Z6C7eRikRoi31UNV5_FP7-U-nHqueo8QnV6BKHBkRNptkFrmiezW5mKvQlzZK4FCec"
+        },
+        {
+          id: "bk-psy",
+          title: "Thinking, Fast and Slow",
+          author: "Daniel Kahneman",
+          isbn: "978-0374533557",
+          available: 1,
+          total: 3,
+          status: "Low Stock",
+          cover: "https://lh3.googleusercontent.com/aida/ALJJyrB7lhdPVhDHs7WrHjFHy7_LwgskHKBYcoqjb_TMCzJIkT-cvTQMScfyrQ8YLuR6h3RIhVZlYpXQmcgcNPmbWOxAiG2CtGFWMNwjL_mEfP6KLPkN-2gxgugcr4QCVRIka1PEivcBmo6JlVFMxXrWjH6jR-GpvX2DkuCuCnaHH6HaXlKmQSJKEuBkqeQ5cGlaRVccQFnzrGR3jwTZabISl3sVNVHvx5fwXyhJbG813QvscoQxoPY8EQ5jRRqf"
+        }
+      ];
+
+      let rentalLogs = [
+        {
+          studentName: "Sophia Chen",
+          studentId: "STU-2026-2104",
+          bookTitle: "Introduction to Algorithms",
+          isbn: "978-0262046305",
+          borrowed: "Nov 10, 2026",
+          returnedOrDue: "Nov 24, 2026",
+          status: "Returned"
+        },
+        {
+          studentName: "Marcus Vance",
+          studentId: "STU-2026-1823",
+          bookTitle: "Principles of Economics",
+          isbn: "978-0357722718",
+          borrowed: "Nov 20, 2026",
+          returnedOrDue: "Due Dec 04, 2026",
+          status: "Overdue"
+        },
+        {
+          studentName: "Maya Lin",
+          studentId: "STU-2026-4109",
+          bookTitle: "Linear Algebra Done Right",
+          isbn: "978-3031410253",
+          borrowed: "Dec 07, 2026",
+          returnedOrDue: "Due Dec 21, 2026",
+          status: "Active"
+        },
+        {
+          studentName: "Liam O'Connor",
+          studentId: "STU-2026-3915",
+          bookTitle: "Molecular Biology of the Cell",
+          isbn: "978-0393884821",
+          borrowed: "Nov 14, 2026",
+          returnedOrDue: "Nov 27, 2026",
+          status: "Returned"
+        }
+      ];
+
+      const studentSelect = document.getElementById("manual-student-select");
+      const bookSelect = document.getElementById("manual-book-select");
+      const studentLoanPill = document.getElementById("student-loan-pill");
+      const studentLoanPillText = document.getElementById("student-loan-pill-text");
+      const issueRentBtn = document.getElementById("issue-manual-rent-btn");
+      const markReturnedBtn = document.getElementById("mark-returned-btn");
+      const feedbackEl = document.getElementById("manual-action-feedback");
+      const booksMgmtBody = document.getElementById("books-mgmt-body");
+      const booksTotalMeta = document.getElementById("books-total-meta");
+      const studentHistBody = document.getElementById("admin-student-history-body");
+      const bookHistBody = document.getElementById("admin-book-history-body");
+
+      const editDrawer = document.getElementById("edit-book-drawer");
+      const editDrawerTitle = document.getElementById("edit-drawer-title");
+      const editIdInput = document.getElementById("edit-book-id");
+      const editTitleInput = document.getElementById("edit-book-title");
+      const editAuthorInput = document.getElementById("edit-book-author");
+      const editIsbnInput = document.getElementById("edit-book-isbn");
+      const editAvailableInput = document.getElementById("edit-book-available");
+      const editTotalInput = document.getElementById("edit-book-total");
+      const editStatusSelect = document.getElementById("edit-book-status");
+
+      function getStatusBadge(status) {
+        if (status === "Available" || status === "Returned") {
+          return (
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>' +
+            '<span data-design-text-token="label-md">' + status + "</span>" +
+            "</span>"
+          );
+        }
+        if (status === "Low Stock" || status === "Active") {
+          return (
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>' +
+            '<span data-design-text-token="label-md">' + status + "</span>" +
+            "</span>"
+          );
+        }
+        return (
+          '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md whitespace-nowrap">' +
+          '<span class="w-1.5 h-1.5 rounded-full bg-light-error" aria-hidden="true"></span>' +
+          '<span data-design-text-token="label-md">' + status + "</span>" +
+          "</span>"
+        );
+      }
+
+      function updateStudentLoanIndicator() {
+        const stu = students[studentSelect.value];
+        const atLimit = stu.activeLoans >= 2;
+        if (atLimit) {
+          studentLoanPill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md";
+          studentLoanPillText.textContent = "Active Loans: 2 / 2 — Limit Reached";
+          issueRentBtn.disabled = true;
+          issueRentBtn.className = "flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-md cursor-not-allowed whitespace-nowrap";
+        } else {
+          studentLoanPill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md";
+          studentLoanPillText.textContent = "Active Loans: " + stu.activeLoans + " / 2";
+          issueRentBtn.disabled = false;
+          issueRentBtn.className = "flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container font-label text-label-md transition-colors duration-state-change whitespace-nowrap";
+        }
+      }
+
+      function renderBooksTable() {
+        booksTotalMeta.textContent = catalogBooks.length + " titles in catalog";
+        booksMgmtBody.innerHTML = catalogBooks
+          .map(function (b) {
+            return (
+              '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="py-3 px-4">' +
+              '<div class="flex items-center gap-3">' +
+              '<img src="' + b.cover + '" alt="' + b.title + ' cover" class="w-9 aspect-[3/4] object-cover rounded-sm border border-light-outline-variant shrink-0">' +
+              '<span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">' + b.title + "</span>" +
+              "</div>" +
+              "</td>" +
+              '<td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">' + b.author + "</span></td>" +
+              '<td class="py-3 px-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + b.isbn + "</span></td>" +
+              '<td class="py-3 px-3 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + b.available + " / " + b.total + "</span></td>" +
+              '<td class="py-3 px-3">' + getStatusBadge(b.status) + "</td>" +
+              '<td class="py-3 px-4 text-right">' +
+              '<button type="button" data-edit-book-id="' + b.id + '" class="edit-book-btn px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-md">Edit Book</span></button>' +
+              "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        document.querySelectorAll(".edit-book-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openEditDrawer(btn.getAttribute("data-edit-book-id"));
+          });
+        });
+      }
+
+      function renderHistories() {
+        studentHistBody.innerHTML = rentalLogs
+          .map(function (log) {
+            return (
+              '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="py-3 px-5"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + log.studentName + '</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + log.studentId + "</span></div></td>" +
+              '<td class="py-3 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">' + log.bookTitle + "</span></td>" +
+              '<td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + log.borrowed + "</span></td>" +
+              '<td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + log.returnedOrDue + "</span></td>" +
+              '<td class="py-3 px-5 text-right">' + getStatusBadge(log.status) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        bookHistBody.innerHTML = rentalLogs
+          .map(function (log) {
+            return (
+              '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="py-3 px-5"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + log.bookTitle + '</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">ISBN ' + log.isbn + "</span></div></td>" +
+              '<td class="py-3 px-4"><div class="flex flex-col"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">' + log.studentName + '</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + log.studentId + "</span></div></td>" +
+              '<td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + log.borrowed + "</span></td>" +
+              '<td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + log.returnedOrDue + "</span></td>" +
+              '<td class="py-3 px-5 text-right">' + getStatusBadge(log.status) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function openEditDrawer(bookId) {
+        if (bookId) {
+          const b = catalogBooks.find(function (item) {
+            return item.id === bookId;
+          });
+          if (!b) return;
+          editDrawerTitle.textContent = "Edit Book";
+          editIdInput.value = b.id;
+          editTitleInput.value = b.title;
+          editAuthorInput.value = b.author;
+          editIsbnInput.value = b.isbn;
+          editAvailableInput.value = String(b.available);
+          editTotalInput.value = String(b.total);
+          editStatusSelect.value = b.status;
+        } else {
+          editDrawerTitle.textContent = "Add New Book";
+          editIdInput.value = "";
+          editTitleInput.value = "";
+          editAuthorInput.value = "";
+          editIsbnInput.value = "978-";
+          editAvailableInput.value = "3";
+          editTotalInput.value = "3";
+          editStatusSelect.value = "Available";
+        }
+        editDrawer.classList.remove("hidden");
+      }
+
+      function closeEditDrawer() {
+        editDrawer.classList.add("hidden");
+      }
+
+      studentSelect.addEventListener("change", updateStudentLoanIndicator);
+
+      issueRentBtn.addEventListener("click", function () {
+        const stu = students[studentSelect.value];
+        if (stu.activeLoans >= 2) return;
+        const book = catalogBooks.find(function (b) {
+          return b.id === bookSelect.value;
+        }) || catalogBooks[0];
+        stu.activeLoans += 1;
+        rentalLogs.unshift({
+          studentName: stu.name,
+          studentId: stu.id,
+          bookTitle: book.title,
+          isbn: book.isbn,
+          borrowed: "Dec 07, 2026",
+          returnedOrDue: "Due Dec 21, 2026",
+          status: "Active"
+        });
+        updateStudentLoanIndicator();
+        renderHistories();
+        feedbackEl.textContent = "Issued manual rent of \"" + book.title + "\" to " + stu.name + " (" + stu.activeLoans + "/2 active).";
+        feedbackEl.classList.remove("hidden");
+      });
+
+      markReturnedBtn.addEventListener("click", function () {
+        const stu = students[studentSelect.value];
+        const book = catalogBooks.find(function (b) {
+          return b.id === bookSelect.value;
+        }) || catalogBooks[0];
+        if (stu.activeLoans > 0) {
+          stu.activeLoans -= 1;
+        }
+        rentalLogs.unshift({
+          studentName: stu.name,
+          studentId: stu.id,
+          bookTitle: book.title,
+          isbn: book.isbn,
+          borrowed: "Nov 23, 2026",
+          returnedOrDue: "Dec 07, 2026",
+          status: "Returned"
+        });
+        updateStudentLoanIndicator();
+        renderHistories();
+        feedbackEl.textContent = "Marked \"" + book.title + "\" returned for " + stu.name + " (" + stu.activeLoans + "/2 active).";
+        feedbackEl.classList.remove("hidden");
+      });
+
+      document.getElementById("top-add-book-btn").addEventListener("click", function () {
+        openEditDrawer(null);
+      });
+
+      document.getElementById("top-manual-rent-btn").addEventListener("click", function () {
+        document.getElementById("manual-rent-section").scrollIntoView({ behavior: "smooth" });
+        studentSelect.focus();
+      });
+
+      document.getElementById("close-edit-drawer-btn").addEventListener("click", closeEditDrawer);
+      document.getElementById("cancel-edit-drawer-btn").addEventListener("click", closeEditDrawer);
+
+      document.getElementById("save-edit-drawer-btn").addEventListener("click", function () {
+        const id = editIdInput.value;
+        const payload = {
+          title: editTitleInput.value.trim() || "Untitled Book",
+          author: editAuthorInput.value.trim() || "Unknown Author",
+          isbn: editIsbnInput.value.trim() || "978-0000000000",
+          available: parseInt(editAvailableInput.value, 10) || 0,
+          total: parseInt(editTotalInput.value, 10) || 1,
+          status: editStatusSelect.value
+        };
+
+        if (id) {
+          const existing = catalogBooks.find(function (b) {
+            return b.id === id;
+          });
+          if (existing) {
+            Object.assign(existing, payload);
+          }
+        } else {
+          catalogBooks.unshift(
+            Object.assign(
+              {
+                id: "bk-" + Date.now(),
+                cover: "https://lh3.googleusercontent.com/aida/ALJJyrDn8Rrh27I7-GFSsuVK31rwtTwFANTHCOuH20fwUZjRzucIgbuNGbfRxiaGxIZFJUk1MSoXpJ4daMdPuzaogkbSPdJ4G9CofiZi4qoUYkwo9e7kWO4dsIGH-pjEgyrCS4NrO0taVo0di9O-oHv6C8zNJvt3-3GRWZBjdxyzB0zSmNc3TTaKUGINci1EjE7Jz4MV8YSKnD3qz_1GXUnRVYdygRgWXfYrHPRo-iXFQSXopkq6onWoUjVuWCuS3JkbX3J12A"
+              },
+              payload
+            )
+          );
+        }
+        renderBooksTable();
+        closeEditDrawer();
+      });
+
+      updateStudentLoanIndicator();
+      renderBooksTable();
+      renderHistories();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,5 @@
+{
+  "name": "Athenaeum — University Library & CMS",
+  "description": "University student library portal with 2-book loan cap, librarian circulation desk, and admin catalog management console.",
+  "requestFramePermissions": []
+}

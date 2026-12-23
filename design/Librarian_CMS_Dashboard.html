@@ -1,0 +1,799 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athenaeum CMS — Librarian Circulation Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7746caf50147cea0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#1E3A8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#00164E',
+        'light-secondary': '#555D7E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#1E293B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#BDC5EB',
+        'dark-on-secondary': '#262F4D',
+        'dark-secondary-container': '#3D4565',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#020617',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between sticky top-0 min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- Brand & Role Badge -->
+        <div class="flex flex-col gap-3 pb-4 border-b border-light-outline-variant">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_library</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Athenaeum CMS</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Circulation Desk</span>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-light-primary-container text-light-on-primary-container w-fit">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Role: Librarian</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="CMS sections" class="flex flex-col gap-1.5">
+          <a href="#pending-requests-section" data-nav-target="pending" class="cms-nav-link flex items-center justify-between gap-2 px-3 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">pending_actions</span>
+              <span data-design-text-token="label-lg">Rental Requests</span>
+            </span>
+            <span id="nav-pending-count" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4</span>
+          </a>
+
+          <a href="#active-returns-section" data-nav-target="active" class="cms-nav-link flex items-center justify-between gap-2 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_return</span>
+              <span data-design-text-token="label-lg">Active &amp; Returns</span>
+            </span>
+            <span id="nav-active-count" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4</span>
+          </a>
+
+          <a href="#history-section" data-nav-target="student-history" class="cms-nav-link flex items-center justify-between gap-2 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+              <span data-design-text-token="label-lg">Student History</span>
+            </span>
+          </a>
+
+          <a href="#history-section" data-nav-target="book-history" class="cms-nav-link flex items-center justify-between gap-2 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Book History</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Policy -->
+      <div class="p-5 border-t border-light-outline-variant">
+        <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Loan Policy Active</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Max 2 concurrent books per student, 14-day term.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-8 flex flex-col gap-8 max-w-[1200px]">
+
+      <!-- Top Summary Header -->
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Circulation &amp; Loan Management</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Review student rent requests, confirm book returns, and audit borrowing history.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span id="stat-pending" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4 Pending</span>
+          </div>
+          <div class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span>
+            <span id="stat-overdue" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">2 Overdue</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Section 1: Pending Rent Requests Table -->
+      <section id="pending-requests-section" aria-labelledby="pending-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <h2 id="pending-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Pending Rent Requests</h2>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Awaiting Review</span>
+          </div>
+          <span id="pending-table-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 requests</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Student</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Student ID</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Active Loans</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Requested Book</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Request Date</th>
+                <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="pending-requests-body" class="divide-y divide-light-outline-variant">
+              <!-- Populated by script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Active Rentals & Returns List -->
+      <section id="active-returns-section" aria-labelledby="active-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <h2 id="active-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Active Rentals &amp; Returns</h2>
+          </div>
+          <span id="active-list-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 active loans</span>
+        </div>
+
+        <ul id="active-rentals-list" class="divide-y divide-light-outline-variant">
+          <!-- Populated by script -->
+        </ul>
+      </section>
+
+      <!-- Section 3: Searchable History Tabs -->
+      <section id="history-section" aria-labelledby="history-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <h2 id="history-heading" class="sr-only">Rent History</h2>
+            <div role="tablist" aria-label="Rent history views" class="inline-flex items-center p-1 rounded bg-light-surface-container-low border border-light-outline-variant gap-1">
+              <button id="tab-btn-student" role="tab" type="button" aria-selected="true" aria-controls="panel-student-history" class="history-tab-btn px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Student Rent History</span>
+              </button>
+              <button id="tab-btn-book" role="tab" type="button" aria-selected="false" aria-controls="panel-book-history" class="history-tab-btn px-3.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Book Rent History</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Input for History -->
+          <div class="relative flex items-center w-full sm:w-80 bg-light-surface-container-low border border-light-outline-variant rounded focus-within:bg-light-surface-container-lowest focus-within:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-light-on-surface-variant pl-3 text-title-md" aria-hidden="true">search</span>
+            <input id="history-search-input" type="search" aria-label="Search rent history" placeholder="Search student, ID, or book..." class="w-full bg-transparent border-0 py-2 pl-2 pr-3 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Tab Panel 1: Student Rent History -->
+        <div id="panel-student-history" role="tabpanel" aria-labelledby="tab-btn-student" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Student</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Book Title</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Borrowed Date</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Return Date</th>
+                <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Status</th>
+              </tr>
+            </thead>
+            <tbody id="student-history-body" class="divide-y divide-light-outline-variant">
+              <!-- Populated by script -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab Panel 2: Book Rent History -->
+        <div id="panel-book-history" role="tabpanel" aria-labelledby="tab-btn-book" class="hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Book Title &amp; ISBN</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Borrower</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Borrowed Date</th>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Return Date</th>
+                <th scope="col" class="py-3 px-5 font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Status</th>
+              </tr>
+            </thead>
+            <tbody id="book-history-body" class="divide-y divide-light-outline-variant">
+              <!-- Populated by script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let pendingRequests = [
+        {
+          id: "req-1",
+          studentName: "Maya Lin",
+          studentId: "STU-2026-4109",
+          loanCount: 1,
+          limitReached: false,
+          bookTitle: "Introduction to Algorithms",
+          isbn: "978-0262046305",
+          requestDate: "Dec 07, 2026"
+        },
+        {
+          id: "req-2",
+          studentName: "Jordan Alvarez",
+          studentId: "STU-2026-3842",
+          loanCount: 2,
+          limitReached: true,
+          bookTitle: "The Structure of Scientific Revolutions",
+          isbn: "978-0226458120",
+          requestDate: "Dec 07, 2026"
+        },
+        {
+          id: "req-3",
+          studentName: "Priya Nair",
+          studentId: "STU-2026-5014",
+          loanCount: 1,
+          limitReached: false,
+          bookTitle: "Molecular Biology of the Cell",
+          isbn: "978-0393884821",
+          requestDate: "Dec 06, 2026"
+        },
+        {
+          id: "req-4",
+          studentName: "Ethan Brooks",
+          studentId: "STU-2026-2977",
+          loanCount: 2,
+          limitReached: true,
+          bookTitle: "Thinking, Fast and Slow",
+          isbn: "978-0374533557",
+          requestDate: "Dec 06, 2026"
+        }
+      ];
+
+      let activeLoans = [
+        {
+          id: "act-1",
+          bookTitle: "Principles of Economics",
+          isbn: "978-0357722718",
+          studentName: "Marcus Vance",
+          studentId: "STU-2026-1823",
+          borrowedDate: "Nov 20, 2026",
+          dueDate: "Dec 04, 2026",
+          overdueDays: 3
+        },
+        {
+          id: "act-2",
+          bookTitle: "A Brief History of Time",
+          isbn: "978-0553380163",
+          studentName: "Hannah Cho",
+          studentId: "STU-2026-4410",
+          borrowedDate: "Nov 21, 2026",
+          dueDate: "Dec 05, 2026",
+          overdueDays: 2
+        },
+        {
+          id: "act-3",
+          bookTitle: "Linear Algebra Done Right",
+          isbn: "978-3031410253",
+          studentName: "Maya Lin",
+          studentId: "STU-2026-4109",
+          borrowedDate: "Dec 07, 2026",
+          dueDate: "Dec 21, 2026",
+          overdueDays: 0
+        },
+        {
+          id: "act-4",
+          bookTitle: "Operating System Concepts",
+          isbn: "978-1119800361",
+          studentName: "Devon Patel",
+          studentId: "STU-2026-3318",
+          borrowedDate: "Dec 04, 2026",
+          dueDate: "Dec 18, 2026",
+          overdueDays: 0
+        }
+      ];
+
+      let historyRecords = [
+        {
+          studentName: "Sophia Chen",
+          studentId: "STU-2026-2104",
+          bookTitle: "Introduction to Algorithms",
+          isbn: "978-0262046305",
+          borrowedDate: "Nov 10, 2026",
+          returnDate: "Nov 24, 2026",
+          status: "Returned"
+        },
+        {
+          studentName: "Marcus Vance",
+          studentId: "STU-2026-1823",
+          bookTitle: "Principles of Economics",
+          isbn: "978-0357722718",
+          borrowedDate: "Nov 20, 2026",
+          returnDate: "—",
+          status: "Overdue"
+        },
+        {
+          studentName: "Liam O'Connor",
+          studentId: "STU-2026-3915",
+          bookTitle: "Molecular Biology of the Cell",
+          isbn: "978-0393884821",
+          borrowedDate: "Nov 14, 2026",
+          returnDate: "Nov 27, 2026",
+          status: "Returned"
+        },
+        {
+          studentName: "Maya Lin",
+          studentId: "STU-2026-4109",
+          bookTitle: "Introduction to Algorithms",
+          isbn: "978-0262046305",
+          borrowedDate: "Dec 07, 2026",
+          returnDate: "—",
+          status: "Pending"
+        }
+      ];
+
+      let activeHistoryTab = "student";
+      let historyQuery = "";
+
+      const pendingBody = document.getElementById("pending-requests-body");
+      const activeList = document.getElementById("active-rentals-list");
+      const studentHistoryBody = document.getElementById("student-history-body");
+      const bookHistoryBody = document.getElementById("book-history-body");
+      const navPendingCount = document.getElementById("nav-pending-count");
+      const navActiveCount = document.getElementById("nav-active-count");
+      const statPending = document.getElementById("stat-pending");
+      const statOverdue = document.getElementById("stat-overdue");
+      const pendingMeta = document.getElementById("pending-table-meta");
+      const activeMeta = document.getElementById("active-list-meta");
+      const tabBtnStudent = document.getElementById("tab-btn-student");
+      const tabBtnBook = document.getElementById("tab-btn-book");
+      const panelStudent = document.getElementById("panel-student-history");
+      const panelBook = document.getElementById("panel-book-history");
+      const historySearchInput = document.getElementById("history-search-input");
+      const navLinks = document.querySelectorAll(".cms-nav-link");
+
+      function getStatusPill(status) {
+        if (status === "Returned") {
+          return (
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>' +
+            '<span data-design-text-token="label-md">Returned</span>' +
+            "</span>"
+          );
+        }
+        if (status === "Pending") {
+          return (
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>' +
+            '<span data-design-text-token="label-md">Pending</span>' +
+            "</span>"
+          );
+        }
+        return (
+          '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md">' +
+          '<span class="w-1.5 h-1.5 rounded-full bg-light-error" aria-hidden="true"></span>' +
+          '<span data-design-text-token="label-md">Overdue</span>' +
+          "</span>"
+        );
+      }
+
+      function updateCounts() {
+        const pCount = pendingRequests.length;
+        const aCount = activeLoans.length;
+        const oCount = activeLoans.filter(function (l) {
+          return l.overdueDays > 0;
+        }).length;
+
+        navPendingCount.textContent = String(pCount);
+        navActiveCount.textContent = String(aCount);
+        statPending.textContent = pCount + " Pending";
+        statOverdue.textContent = oCount + " Overdue";
+        pendingMeta.textContent = pCount + (pCount === 1 ? " request" : " requests");
+        activeMeta.textContent = aCount + (aCount === 1 ? " active loan" : " active loans");
+      }
+
+      function renderPending() {
+        if (pendingRequests.length === 0) {
+          pendingBody.innerHTML =
+            '<tr><td colspan="6" class="py-8 px-5 text-center font-body text-body-md text-light-on-surface-variant">All pending rent requests have been processed.</td></tr>';
+          return;
+        }
+
+        pendingBody.innerHTML = pendingRequests
+          .map(function (req) {
+            const loanBadge = req.limitReached
+              ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span><span data-design-text-token="label-md">2/2 — Limit Reached</span></span>'
+              : '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span data-design-text-token="mono-sm">1/2</span></span>';
+
+            const approveBtn = req.limitReached
+              ? '<button type="button" disabled title="Student has reached the 2-book maximum" class="px-3 py-1.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-md cursor-not-allowed whitespace-nowrap"><span data-design-text-token="label-md">Approve Rent</span></button>'
+              : '<button type="button" data-approve-id="' + req.id + '" class="approve-req-btn px-3 py-1.5 rounded bg-success text-on-success font-label text-label-md hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap"><span data-design-text-token="label-md">Approve Rent</span></button>';
+
+            return (
+              '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="py-3.5 px-5 font-title text-title-md text-light-on-surface whitespace-nowrap"><span data-design-text-token="title-md">' + req.studentName + "</span></td>" +
+              '<td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + req.studentId + "</span></td>" +
+              '<td class="py-3.5 px-4">' + loanBadge + "</td>" +
+              '<td class="py-3.5 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">' + req.bookTitle + "</span></td>" +
+              '<td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + req.requestDate + "</span></td>" +
+              '<td class="py-3.5 px-5 text-right">' +
+              '<div class="inline-flex items-center justify-end gap-2">' +
+              approveBtn +
+              '<button type="button" data-decline-id="' + req.id + '" class="decline-req-btn px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-error hover:text-light-error font-label text-label-md transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-md">Decline</span></button>' +
+              "</div>" +
+              "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        document.querySelectorAll(".approve-req-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-approve-id");
+            const req = pendingRequests.find(function (r) {
+              return r.id === id;
+            });
+            if (!req) return;
+            pendingRequests = pendingRequests.filter(function (r) {
+              return r.id !== id;
+            });
+            activeLoans.unshift({
+              id: "act-" + Date.now(),
+              bookTitle: req.bookTitle,
+              isbn: req.isbn,
+              studentName: req.studentName,
+              studentId: req.studentId,
+              borrowedDate: "Dec 07, 2026",
+              dueDate: "Dec 21, 2026",
+              overdueDays: 0
+            });
+            updateCounts();
+            renderPending();
+            renderActiveLoans();
+          });
+        });
+
+        document.querySelectorAll(".decline-req-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-decline-id");
+            pendingRequests = pendingRequests.filter(function (r) {
+              return r.id !== id;
+            });
+            updateCounts();
+            renderPending();
+          });
+        });
+      }
+
+      function renderActiveLoans() {
+        if (activeLoans.length === 0) {
+          activeList.innerHTML =
+            '<li class="py-8 px-6 text-center font-body text-body-md text-light-on-surface-variant">No active rentals currently checked out.</li>';
+          return;
+        }
+
+        activeList.innerHTML = activeLoans
+          .map(function (loan) {
+            const statusPill =
+              loan.overdueDays > 0
+                ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-light-error" aria-hidden="true"></span><span data-design-text-token="label-md">Overdue (' + loan.overdueDays + "d)</span></span>"
+                : '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span data-design-text-token="label-md">On Time</span></span>';
+
+            return (
+              '<li class="px-6 py-4 flex flex-wrap items-center justify-between gap-4 hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<div class="flex flex-col gap-0.5 min-w-[240px]">' +
+              '<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + loan.bookTitle + "</span>" +
+              '<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + loan.studentName + " · " + loan.studentId + "</span>" +
+              "</div>" +
+              '<div class="flex items-center gap-4">' +
+              '<div class="flex items-center gap-1.5 text-light-on-surface-variant">' +
+              '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>' +
+              '<span class="font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Due ' + loan.dueDate + "</span>" +
+              "</div>" +
+              statusPill +
+              '<button type="button" data-return-loan-id="' + loan.id + '" class="confirm-return-btn px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container font-label text-label-md transition-colors duration-state-change whitespace-nowrap"><span data-design-text-token="label-md">Confirm Return</span></button>' +
+              "</div>" +
+              "</li>"
+            );
+          })
+          .join("");
+
+        document.querySelectorAll(".confirm-return-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-return-loan-id");
+            const loan = activeLoans.find(function (l) {
+              return l.id === id;
+            });
+            if (!loan) return;
+            activeLoans = activeLoans.filter(function (l) {
+              return l.id !== id;
+            });
+            historyRecords.unshift({
+              studentName: loan.studentName,
+              studentId: loan.studentId,
+              bookTitle: loan.bookTitle,
+              isbn: loan.isbn,
+              borrowedDate: loan.borrowedDate,
+              returnDate: "Dec 07, 2026",
+              status: "Returned"
+            });
+            updateCounts();
+            renderActiveLoans();
+            renderHistory();
+          });
+        });
+      }
+
+      function renderHistory() {
+        const q = historyQuery.trim().toLowerCase();
+        const filtered = historyRecords.filter(function (rec) {
+          return (
+            q === "" ||
+            rec.studentName.toLowerCase().includes(q) ||
+            rec.studentId.toLowerCase().includes(q) ||
+            rec.bookTitle.toLowerCase().includes(q) ||
+            rec.isbn.toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          const emptyRow = '<tr><td colspan="5" class="py-8 px-5 text-center font-body text-body-md text-light-on-surface-variant">No history records match your search.</td></tr>';
+          studentHistoryBody.innerHTML = emptyRow;
+          bookHistoryBody.innerHTML = emptyRow;
+          return;
+        }
+
+        studentHistoryBody.innerHTML = filtered
+          .map(function (rec) {
+            return (
+              '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="py-3.5 px-5">' +
+              '<div class="flex flex-col">' +
+              '<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + rec.studentName + "</span>" +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + rec.studentId + "</span>" +
+              "</div>" +
+              "</td>" +
+              '<td class="py-3.5 px-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">' + rec.bookTitle + "</span></td>" +
+              '<td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + rec.borrowedDate + "</span></td>" +
+              '<td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + rec.returnDate + "</span></td>" +
+              '<td class="py-3.5 px-5 text-right">' + getStatusPill(rec.status) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        bookHistoryBody.innerHTML = filtered
+          .map(function (rec) {
+            return (
+              '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="py-3.5 px-5">' +
+              '<div class="flex flex-col">' +
+              '<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + rec.bookTitle + "</span>" +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">ISBN ' + rec.isbn + "</span>" +
+              "</div>" +
+              "</td>" +
+              '<td class="py-3.5 px-4">' +
+              '<div class="flex flex-col">' +
+              '<span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">' + rec.studentName + "</span>" +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + rec.studentId + "</span>" +
+              "</div>" +
+              "</td>" +
+              '<td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + rec.borrowedDate + "</span></td>" +
+              '<td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + rec.returnDate + "</span></td>" +
+              '<td class="py-3.5 px-5 text-right">' + getStatusPill(rec.status) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function switchHistoryTab(tab) {
+        activeHistoryTab = tab;
+        const isStudent = tab === "student";
+        tabBtnStudent.setAttribute("aria-selected", String(isStudent));
+        tabBtnBook.setAttribute("aria-selected", String(!isStudent));
+
+        tabBtnStudent.className =
+          "history-tab-btn px-3.5 py-1.5 rounded font-label text-label-md transition-colors duration-state-change " +
+          (isStudent
+            ? "bg-light-surface-container-lowest text-light-primary shadow-sm"
+            : "text-light-on-surface-variant hover:text-light-on-surface");
+
+        tabBtnBook.className =
+          "history-tab-btn px-3.5 py-1.5 rounded font-label text-label-md transition-colors duration-state-change " +
+          (!isStudent
+            ? "bg-light-surface-container-lowest text-light-primary shadow-sm"
+            : "text-light-on-surface-variant hover:text-light-on-surface");
+
+        if (isStudent) {
+          panelStudent.classList.remove("hidden");
+          panelBook.classList.add("hidden");
+        } else {
+          panelBook.classList.remove("hidden");
+          panelStudent.classList.add("hidden");
+        }
+      }
+
+      tabBtnStudent.addEventListener("click", function () {
+        switchHistoryTab("student");
+      });
+
+      tabBtnBook.addEventListener("click", function () {
+        switchHistoryTab("book");
+      });
+
+      historySearchInput.addEventListener("input", function (e) {
+        historyQuery = e.target.value;
+        renderHistory();
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          const target = link.getAttribute("data-nav-target");
+          navLinks.forEach(function (l) {
+            const active = l === link;
+            l.className =
+              "cms-nav-link flex items-center justify-between gap-2 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change " +
+              (active
+                ? "bg-light-primary-container text-light-on-primary-container"
+                : "text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface");
+          });
+          if (target === "student-history") {
+            switchHistoryTab("student");
+          } else if (target === "book-history") {
+            switchHistoryTab("book");
+          }
+        });
+      });
+
+      updateCounts();
+      renderPending();
+      renderActiveLoans();
+      renderHistory();
+    })();
+  </script>
+
+
+</body></html>
